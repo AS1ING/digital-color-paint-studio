@@ -1,0 +1,182 @@
+Version 2.3.5 — Relief lasso with robust local surface fitting and connected sidewall selection, GPL-3.0-or-later.
+Version 2.3.4 — Smart Fill and multi-recess lasso, GPL-3.0-or-later.
+Version 2.3.3 — English/Russian display localization and updated release packaging.
+GitHub local-AI edition: optional user-installed SAM 3 runtime. No weights or third-party runtime included.
+Standalone edition: no SAM 3 runtime or AI tools. See repository documentation.
+The SAM 3 model and its license are separate from this GPL add-on; users provide their own authorized copy.
+
+Digital Color Paint Studio — релиз-кандидат 2.3.3 · 21.12.2026
+
+История исходной экспериментальной ветки: 16.12.2026.
+Оригинальный код Snapmaker U1 Color Studio 2.0.0 — Александр Синягин.
+Эта тестовая модификация подготовлена при техническом аудите с помощью ChatGPT.
+Эта запись описывает исходную экспериментальную ветку; публичная редакция подготовлена для проверки и утверждения владельцем проекта. До публикации подтвердить состав правообладателей и происхождение стороннего формата окраски.
+Изменены регистрация, чтение цвета, точный режим UV, локальное выделение и назначение, проверки экспорта и интерфейс.
+Условия исходного манифеста сохранены. GPL-3.0-or-later, см. COPYING.
+Перед использованием отключите другую версию U1 Color Studio и сохраните копию сцены.
+Нужен ручной контроль цветов и траекторий в Snapmaker Orca.
+
+Версия 2.0.2 · UV Color. Для моделей с текстурами предварительный просмотр
+по умолчанию использует пиксели Base Color и выбранные катушки. Классические
+режимы доступны при отключении «Цвета из текстуры». Добавлены восстановление
+копии, обработка совпадающих краёв UV и отключаемая очистка мелких пятен.
+Восстановление заменяет незакреплённые назначения на активной копии.
+Требуется исходник в сцене с тем же порядком полигонов. Большие текстуры
+обрабатываются синхронно. Перед экспортом выберите только цветную копию.
+
+Версия 2.0.3 · Лассо. Модификация от 16.12.2026.
+Добавлены инструмент локальной окраски с подтверждением, фильтр исходного
+цвета, проверка видимости и локальный пересчёт границ. Интерфейс обновлён.
+Формат проекта и идентификатор дополнения 2.0.2 сохранены.
+Подробности управления в файле LASSO_RU.txt.
+
+Версия 2.0.4 · Прямые линии. Модификация от 16.12.2026.
+Добавлены отдельные режимы «Прямые», «Рамка» и «Полоса», фиксация осей,
+угловой шаг 45°, подсказки и переключение формы в обеих панелях.
+Режим «От руки» сохранён по умолчанию. Модели 2.0.3 совместимы.
+
+Версия 2.0.5 · Ровный край. Модификация от 16.12.2026.
+Добавлены точный разрез по контуру лассо, предварительный показ частей граней,
+перенос разметки и UV на рабочую копию, связь с ОРИГ для восстановления цветов
+и повышенная точность записи координат разрезанной сетки в 3MF. Режим 2.0.4
+сохранён по умолчанию. Подробности и ограничения указаны в LASSO_RU.txt.
+
+Версия 2.0.6 · Редактор катушек. Модификация от 16.12.2026.
+Настройка катушки перенесена в боковую панель Blender. При её открытии
+карточка U1 прекращает обработку мыши. Добавлены ввод HEX и RGB, цветовой
+круг, пипетка, применение и отмена. Цвет рабочего материала обновляется
+без повторной разметки. Подробности в LASSO_RU.txt.
+
+Версия 2.0.7 · Отмена предпросмотра. Модификация от 16.12.2026.
+Вывод цветового слоя и границ без объекта предпросмотра в сцене.
+Сброс временных данных до отмены, повтора или загрузки файла.
+Обработка Esc и Ctrl+Z в просмотре. Повторное использование материалов.
+
+Версия 2.0.8 · Выбранная модель. Модификация от 16.12.2026.
+Предпросмотр и продолжение правки на сохранённой сетке, восстановление
+недостающей разметки по материалам U1, отдельный пересчёт границ на копии.
+
+Версия 2.1.0 · Инструменты правки. Модификация от 16.12.2026.
+Выделение круглой кистью, прямые мазки, точный разрез и общий X-Ray.
+Предпросмотр покраски сегментов, объединение нескольких сегментов,
+ножницы по линии и замкнутому контуру. Переработаны обе панели и
+контраст элементов при наведении. Прежние инструменты спорных граней
+и ручной правки швов убраны. Управление описано в LASSO_RU.txt.
+
+Версия 2.1.1 · Импорт готовой окраски 3MF.
+Импорт геометрии, палитры и назначений филаментов по треугольникам.
+Раскрытие кодов покраски с подразделением граней по открытому формату
+TriangleSelector (PrusaSlicer/OrcaSlicer), согласование общих рёбер.
+Без кластеризации, фильтрации мелких участков или повторной сегментации.
+Сохранены режим отдельного импорта настроек и существующие инструменты.
+
+Версия 2.1.2 · Правка областей. Модификация от 17.12.2026.
+Локальное слияние соприкасающихся дорисованных областей одной катушки,
+геодезическое расширение/сжатие и сглаживание цветовой границы,
+адаптивные кубические кривые Безье. Режим точного разреза переносит UV
+и назначение катушек, не смещая исходные вершины. Новые модули
+region_edit.py и area_adjust.py распространяются под GPL-3.0-or-later.
+
+Версия 2.1.3 · Единая палитра и прямое окрашивание. 19.12.2026.
+Общий блок T1–T4 над четырьмя вкладками, встроенное круговое меню,
+импорт JSON профиля одной катушки, сохранение исходного профиля в сцене,
+передача поддерживаемых массивов параметров в проект 3MF.
+Первичная заливка произвольной модели на независимой печатной копии.
+filament_profiles.py и quick_paint.py — GPL-3.0-or-later.
+
+Версия 2.1.4 · Объёмная маска окраски. 19.12.2026.
+Объёмный трафарет на произвольной замкнутой геометрии, точное
+подразделение пересечённых треугольников, предпросмотр и исключение
+маски из экспорта. volume_paint.py — GPL-3.0-or-later.
+
+Версия 2.1.5 · Физические объёмы и периметр. 19.12.2026.
+Точное булево разделение по маске, численная внутренняя оболочка
+с толщиной в мм, сохранение физической сборки, экспорт normal_part
+с головами и сохранённой поверхностной окраской. solid_paint.py — GPL-3.0-or-later.
+
+Версия 2.2.0 · Выбор деталей и опциональная SAM 3. 19.12.2026.
+Новые модули part_geometry.py, part_picker.py, sam3_local.py под GPL-3.0-or-later.
+Для режима SAM 3 используется отдельный локальный Python, PyTorch и
+Transformers. В архиве отсутствуют сторонние модели и их веса.
+Условия доступа и лицензия весов опубликованы на https://huggingface.co/facebook/sam3
+Геометрическая часть проверена в Blender 4.3.2 в фоновом режиме.
+Распознавание реальной SAM 3, установщик Windows и интерфейс Blender 5.3
+требуют проверки в целевом окружении.
+
+Версия 2.2.1 · Переиспользование локальных весов SAM 3. 20.12.2026.
+Поддержаны кэш Transformers и официальный sam3.pt при наличии установленного пакета sam3.
+Новый комплект Windows не скачивает веса; адрес существующей модели сохраняется локально.
+
+Версия 2.2.2 · Исправлено распознавание checkpoint sam3_video. 20.12.2026.
+Смешанная папка с sam3.pt и model.safetensors выбирает Transformers; при ошибке конфигурации выводится причина.
+
+Версия 2.2.3 · Поддержка наследуемых JSON и вариантов экструдера Orca. 20.12.2026.
+
+Версия 2.2.4 · Круговое меню по Shift+Q у курсора, доступ из F3 и Object, перенос вызова с панели в свободный 3D-вид.
+
+UV Color 2.2.5: native Snapmaker Orca 3MF assembly and external mesh resources,
+complete four-head U1 0.2/0.4 mm project configurations derived from the user's
+AKG profile projects, manual 1:1 filament mapping, streaming mesh serialization
+and atomic file replacement. For 0.6/0.8 mm, export without embedded print settings
+and select the correct printer/profile in the slicer.
+
+UV Color 2.2.6: separate upstream OrcaSlicer 2.5.4 export target, native
+0.2 mm U1 printer/process/material presets, 4 filament identities and 8
+variant-specific entries, manual filament map and explicit changed-setting
+groups. Correct interpretation of Standard/High Flow vectors on project import.
+The Snapmaker Orca 2.4.2 target remains available for 0.2/0.4 mm.
+
+UV Color 2.2.7: live volume-paint visual feedback, translucent head-colored
+cutter shell, contrasting intersection outline and optional see-through
+preview. Fast convex clipping, bounded general-shape sampled preview;
+the original exact surface/solid/perimeter calculation is still performed
+on confirmation. Preview uses transient GPU buffers only, with cache
+invalidation on transforms, geometry edits, history, file load and disable.
+
+2.2.8 — Notebook UI: five independent edit pages, always-visible T1–T4,
+local persistent four-head preset library, independent native preset drafts,
+atomic save/delete, profile JSON round trip; retained 2.2.7 volume preview
+and OrcaSlicer 2.5.4 export. Existing GPL terms and original authorship retained.
+
+2.2.9 — Cleaning tab. Graph-based selected connected segment hole filling,
+whole-mesh enclosed island removal, and optional dominant-boundary cleanup.
+Physical area threshold, pin/elongated-feature safeguards and transactional
+preview/commit; no remeshing. All previous paint and export features retained.
+
+2.2.10 — Volume/Perimeter: unified working mesh by default, optional separate
+objects. Closed material shells retain independent face attributes; exact
+surface paint propagates them. Export reconstructs and validates each solid
+and uses the native Orca multipart assembly. Existing volume assemblies are
+consolidated on subsequent volume paint in unified mode. No vertex welding
+across material interfaces. Hidden previous copies remain excluded from export.
+
+Версия 2.3.0 · Работа с выбранной моделью Blender, 21.12.2026.
+«Правка» переименована в «Покрас». «Подготовка» — принтер и головы,
+настройки из 3MF без геометрии. «Сегментация» — выбранный объект, анализ
+по текстуре, материалу, цветам вершин и форме, отдельный импорт цветного
+3MF. Ручной покрас возможен напрямую, без предварительной сегментации.
+Сохранение исходника, рабочая копия на месте, сопоставление материалов,
+сравнение, изоляция, замена цвета, защита назначения и оценка мелких областей.
+См. WORKFLOW_RU.txt. Автоматические тесты выполнены в Blender 4.3.2;
+интерактивная проверка в Blender 5.3.1 и открытие в установленном Orca
+2.5.4 требуют проверки на целевой машине.
+
+2.3.3 — самостоятельная публичная редакция (кандидат релиза).
+Имя Digital Color Paint Studio; автор исходного кода Александр Синягин.
+Идентификатор u1_color_audit сохранён для совместимости. Внешние SAM 3
+и шаблоны конфигураций слайсеров не включены. Геометрия, цвета и
+назначения T1–T4 экспортируются без встроенных полных профилей печати.
+Автономные ограничения ZIP/XML, отдельный токен отмены фоновых задач,
+атомарная запись и запрет тихой перезаписи файлов. Данные об авторе
+ПО больше не записываются как автор модели.
+
+Version 2.3.7: About panel, offline RU/EN manual, and geometric АСЪ author mark.
+The code license remains GPL-3.0-or-later. Distribution terms for the author mark
+and graphics must be confirmed by Alexander Sinyagin before public release.
+No new external service or AI dependency is introduced.
+
+Version 2.3.8: reversible wheel-driven surface offsets in Detail Lasso and painted-segment editing shortcut.
+
+Version 2.3.9: hybrid click/drag detail outline, Fill tab rename.
+
+Version 2.3.11: preset JSON exchange and compact preparation page.
