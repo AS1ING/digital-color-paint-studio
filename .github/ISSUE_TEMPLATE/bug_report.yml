@@ -1,0 +1,28 @@
+name: Bug report / Ошибка
+description: Report a reproducible problem
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: DCPS and Blender version, operating system
+      placeholder: DCPS 2.3.2, Blender 4.3.2, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / Шаги
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Minimal non-private sample and error log
+      description: Remove client geometry, credentials and personal information before attaching.
