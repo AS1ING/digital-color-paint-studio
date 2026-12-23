@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "u1_color_audit"
+version = "2.3.11"
+name = "Digital Color Paint Studio"
+tagline = "Paint and segment meshes for multicolor 3D printing"
+maintainer = "Alexander Sinyagin"
+type = "add-on"
+tags = ["Import-Export", "Mesh", "Material", "3D View"]
+blender_version_min = "4.3.2"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Alexander Sinyagin"]
+
+[permissions]
+files = "Import and export 3MF, filament profiles and local presets"
