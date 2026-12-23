@@ -1,0 +1,39 @@
+name: Build and test extension
+# This CI definition is prepared for the new repository; it has not yet run on GitHub.
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  blender-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Blender 4.3.2 and verify official checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://download.blender.org/release/Blender4.3
+          name=blender-4.3.2-linux-x64.tar.xz
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 "$base/$name" --output "$name"
+          curl --fail --location --retry 3 "$base/blender-4.3.2.sha256" --output blender.sha256
+          grep -F "$name" blender.sha256 > selected.sha256
+          sha256sum --check selected.sha256
+          tar -xf "$name"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Build and validate
+        run: python3 scripts/build.py --blender blender
+      - name: Run headless regressions
+        run: python3 scripts/test.py --blender blender
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dcps-extension
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
