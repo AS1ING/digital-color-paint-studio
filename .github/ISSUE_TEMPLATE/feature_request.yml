@@ -1,0 +1,14 @@
+name: Feature request / Предложение
+description: Suggest a workflow improvement
+title: "[Idea] "
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to achieve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Desired behavior and example
