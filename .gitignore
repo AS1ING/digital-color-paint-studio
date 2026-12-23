@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.dist/
+dist/
+tmp/
+*.blend1
+*.blend2
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+*.pem
+*.pt
+*.safetensors
